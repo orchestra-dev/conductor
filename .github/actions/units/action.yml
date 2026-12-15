@@ -17,8 +17,8 @@ inputs:
     description: Exact commit to verify before build setup. Empty runs the gate as supplied.
     default: ""
   standards-ref:
-    description: The ref of the standards to check with.
-    default: main
+    description: Override the pinned shell Standards revision.
+    default: ""
 
 outputs:
   failing:
@@ -35,8 +35,8 @@ runs:
     # of Conductor's checkout, which every unit's key reads.
     - uses: actions/checkout@v7
       with:
-        repository: JimLundin/standards
-        ref: ${{ inputs.standards-ref }}
+        repository: orchestra-dev/standards
+        ref: ${{ inputs.standards-ref || '6e58d2e8c877fa1c05272cc224593dc0f9f49ecc' }}
         path: standards
         persist-credentials: false
 

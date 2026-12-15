@@ -17,8 +17,8 @@ on:
         description: Extra arguments for tools/check.sh step, such as --verify
         default: ""
       standards-ref:
-        description: The standards branch or commit to check against.
-        default: main
+        description: Override the pinned shell Standards revision.
+        default: ""
 
 permissions: {}
 
@@ -45,4 +45,4 @@ jobs:
         with:
           check-args: ${{ inputs.check-args }}
           verify-commit: ${{ inputs.check-args == '' && github.sha || '' }}
-          standards-ref: ${{ inputs.standards-ref || 'main' }}
+          standards-ref: ${{ inputs.standards-ref }}
