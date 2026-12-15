@@ -36,7 +36,7 @@ runs:
     - uses: actions/checkout@v7
       with:
         repository: orchestra-dev/standards
-        ref: ${{ inputs.standards-ref || '6e58d2e8c877fa1c05272cc224593dc0f9f49ecc' }}
+        ref: ${{ inputs.standards-ref || '2928e032cf41775ba47a5ebbb141e46f669f8b66' }}
         path: standards
         persist-credentials: false
 
